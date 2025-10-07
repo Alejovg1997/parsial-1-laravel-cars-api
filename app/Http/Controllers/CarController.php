@@ -32,9 +32,13 @@ class CarController extends Controller
         $car->color=$request->input('color');
         $car->price=$request->input('price');
         $car->is_available=$request->input('is_available');
+        $car->barcode=$request->input('barcode');  // ← LÍNEA AGREGADA
         $car->save();
 
-        return $car;
+        return response()->json([
+            'message' => 'Car created successfully',
+            'data' => $car
+        ], 201);
     }
 
     /**

@@ -22,13 +22,17 @@ class CarFactory extends Factory
         $models = ['Sedan', 'SUV', 'Hatchback', 'Coupe', 'Pickup', 'Convertible', 'Wagon', 'Crossover'];
         $colors = ['Blanco', 'Negro', 'Plata', 'Gris', 'Azul', 'Rojo', 'Dorado', 'Verde', 'Café', 'Beige'];
 
+        $brand = $this->faker->randomElement($brands);
+        $year = $this->faker->numberBetween(2018, 2025);
+        
         return [
-            'brand' => $this->faker->randomElement($brands),
+            'brand' => $brand,
             'model' => $this->faker->randomElement($models) . ' ' . $this->faker->bothify('##??'),
-            'year' => $this->faker->numberBetween(2018, 2025),
+            'year' => $year,
             'color' => $this->faker->randomElement($colors),
             'price' => $this->faker->randomFloat(2, 15000, 120000),
             'is_available' => $this->faker->boolean(80), // 80% de probabilidad de estar disponible
+            'barcode' => strtoupper(substr($brand, 0, 3)) . '-' . $year . '-' . $this->faker->bothify('###'),
         ];
     }
 }

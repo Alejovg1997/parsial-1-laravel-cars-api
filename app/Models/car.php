@@ -21,7 +21,8 @@ class car extends Model
         'year',
         'color',
         'price',
-        'is_available'
+        'is_available',
+        'barcode'
     ];
     
     /**
@@ -34,4 +35,12 @@ class car extends Model
         'is_available' => 'boolean',
         'year' => 'integer'
     ];
+
+    /**
+     * Get all maintenances for this car.
+     */
+    public function maintenances(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Maintenance::class, 'car_id');
+    }
 }
