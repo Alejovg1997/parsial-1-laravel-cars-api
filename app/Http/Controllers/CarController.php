@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\car;
-use App\Http\Requests\StorecarRequest;
-use App\Http\Requests\UpdatecarRequest;
+use App\Http\Requests\StoreCarRequest;
+use App\Http\Requests\UpdateCarRequest;
 
 class CarController extends Controller
 {
@@ -22,7 +22,7 @@ class CarController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StorecarRequest $request)
+    public function store(StoreCarRequest $request)
     {
         //
         $car=new car();
@@ -53,7 +53,7 @@ class CarController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdatecarRequest $request, car $car)
+    public function update(UpdateCarRequest $request, car $car)
     {
         //
         if($car->update($request->all())){

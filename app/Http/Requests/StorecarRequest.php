@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StorecarRequest extends FormRequest
+class StoreCarRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,12 +22,14 @@ class StorecarRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'brand' => 'required|string|max:255',
-            'model' => 'required|string|max:255',
-            'year' => 'required|integer|min:1900|max:' . (date('Y') + 1),
-            'color' => 'required|string|max:255',
-            'price' => 'required|numeric|min:0',
-            'is_available' => 'boolean'
+            'brand' => 'required|string|min:2|max:100',
+            'model' => 'required|string|min:1|max:100',
+            'year' => 'required|integer|min:1900|max:' . date('Y'),
+            'color' => 'required|string|min:3|max:50',
+            'price' => 'required|numeric|min:0|max:1000000',
+            'is_available' => 'required|boolean',
+            'barcode' => 'nullable|string|min:3|max:50'
         ];
     }
 }
+

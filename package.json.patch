@@ -1,0 +1,8 @@
+*** Begin Patch
+*** Update File: c:\xamppAct\htdocs\cars-api\package.json
+@@
+-        "vite": "^7.0.4",
+-        "vue": "^6.2.4"
++        "vite": "^7.0.4",
++        "vue": "^3.3.4"
+*** End Patch
